@@ -1,0 +1,33 @@
+# **DefaultNovaPoshtaGateway**
+
+This class allow to create requests to **Nova Posta** API and implement **INovaPoshtaGateway** interface fields.
+## Properties:
+* ApiKey - store your own API key;
+* Url - API domain;
+* Version - supported API version;
+* SerializationHelper - determinate client serialization type. Current version 1.0.7 support only JSON serialization, which implemented via **JsonSerializationHelper** from _Baroque.NovaPoshta.Client.Serialization_ namespace.
+* HttpRequestHelper - HTTP request helper. Allow gateway class create HTTP requests. Default gateway use **HttpRequestHelper** from _Baroque.NovaPoshta.Client.Http_;
+
+## Methods:
+* CreateRequest - Create request to Nova Poshta API. Receive requests in request envelope and return API response in response envelope. To show you how to do request via **DefaultNovaPoshtaGateway **we'll use `GetCargoTypes() `method from **CommonService**.
+
+            `var request = new RequestEnvelope<EmptyRequest>()`
+            `{`
+                `ApiKey = _novaPoshtaGateway.ApiKey,`
+                `CalledMethod = "getCargoTypes",`
+                `ModelName = MODEL`
+            `};`
+
+            `var response = _novaPoshtaGateway.CreateRequest<EmptyRequest, GetCargoTypesResponse>(request);`
+            `return response;`
+
+## Events:
+* RequestSerialized - run added methods after request serialization. Implement **RequestSerialized** delegate.
+
+`public delegate void RequestSerialized(object request, ref string serialized);`
+* ResponseArrived - run added methods after successful request creation and response arriving. Implement **ResponseArrived** delegate;
+
+`public delegate void ResponseArrived(ref string data);`
+* ResponseDeserialized - run added methods after successfully response deserialization. Implement **ResponseDeserialized** delegate.
+
+`public delegate void ResponseDeserialized(object deserialized, ref string response);`
