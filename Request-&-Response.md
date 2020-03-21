@@ -17,11 +17,11 @@ In our client we call it Envelope and create special interface **IRequestEnvelop
 `var request = new RequestEnvelope<EmptyRequest>();`
 
 ## Responses
-Like requests, responses in our client has envelope too. It represents via **IResponseEnvelope** interface, which implements **BaseResponseEnvelope** abstract class.
+Like requests, responses in our client has envelope too. It represents via **IResponseEnvelope**<> interface, which implements **BaseResponseEnvelope**<> abstract class.
 
 On my opinion responses - it's a main Nova Poshta API problem, because it's absolut chaos. Looks like each method was wrote by different developers team, because almost each response are different and unique.
 
-Each response has only two same properties:
+**BaseResponseEnvelope**<> has only two properties:
 * **Success** - displays that your request was correct and you receive some data from API;
 * **Data** - array of received data;
 
@@ -40,3 +40,5 @@ Example:
             public string Ref { get; set; }
         }
 }`
+
+We put in each response only two common fields, but anybody can add needed properties in needed response by themself.
