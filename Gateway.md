@@ -9,6 +9,8 @@ This class allow to create requests to **Nova Posta** API and implement **INovaP
 * HttpRequestHelper - HTTP request helper. Allow gateway class create HTTP requests. Default gateway use **HttpRequestHelper** from _Baroque.NovaPoshta.Client.Http_;
 
 ## Methods:
+* SetVersion - change supported API version;
+* SetSerializationHelper - set another serialization helper. **JsonSerializationHelper** serialization helper are using by default;
 * CreateRequest - Create request to Nova Poshta API. Receive requests in request envelope and return API response in response envelope. To show you how to do request via **DefaultNovaPoshtaGateway **we'll use `GetCargoTypes() `method from **CommonService**.
 
             `var request = new RequestEnvelope<EmptyRequest>()`
@@ -20,6 +22,7 @@ This class allow to create requests to **Nova Posta** API and implement **INovaP
 
             `var response = _novaPoshtaGateway.CreateRequest<EmptyRequest, GetCargoTypesResponse>(request);`
             `return response;`
+* CreateRequest - create request to Nova Poshta API. Receive serialized request and returns serialized API response.
 
 ## Events:
 * RequestSerialized - run added methods after request serialization. Implement **RequestSerialized** delegate.
