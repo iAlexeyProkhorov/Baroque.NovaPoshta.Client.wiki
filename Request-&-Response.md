@@ -28,31 +28,15 @@ Each response has only two same properties:
 That's why each API response presented by separated class, which include subclass which represent response data item.
 Example:
 
-`[DataContract]`
-    `public class GetPayerTypesResponse: BaseResponseEnvelope<GetPayerTypesResponse.PayerType>`
-    `{`
-        `/// <summary>`
-        `/// Represents payer type`
-        `/// </summary>`
-        `[DataContract]`
+
+`public class GetPayerTypesResponse: BaseResponseEnvelope<GetPayerTypesResponse.PayerType>`
+
+`{`
+
         `public class PayerType`
         `{`
-            `/// <summary>`
-            `/// Gets or sets payer type description on Ukrainian`
-            `/// </summary>`
-            `[DataMember]`
             `public string Description { get; set; }`
 
-            `/// <summary>`
-            `/// Gets or sets payer type reference name`
-            `/// </summary>`
-            `[DataMember]`
             `public string Ref { get; set; }`
-
-            `public override string ToString()`
-            `{`
-                `return Description;`
-            `}`
         `}`
-    `}`
-
+`}`
