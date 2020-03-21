@@ -17,7 +17,7 @@ In our client we call it Envelope and create special interface **IRequestEnvelop
 `var request = new RequestEnvelope<EmptyRequest>();`
 
 ## Responses
-Like requests, responses in our client has envelope too. It's represents via **IResponseEnvelope** interface, which implements **BaseResponseEnvelope** abstract class.
+Like requests, responses in our client has envelope too. It represents via **IResponseEnvelope** interface, which implements **BaseResponseEnvelope** abstract class.
 
 On my opinion responses - it's a main Nova Poshta API problem, because it's absolut chaos. Looks like each method was wrote by different developers team, because almost each response are different and unique.
 
@@ -31,12 +31,12 @@ Example:
 
 `public class GetPayerTypesResponse: BaseResponseEnvelope<GetPayerTypesResponse.PayerType>`
 
-`{`
+`{
 
-        `public class PayerType`
-        `{`
-            `public string Description { get; set; }`
+        public class PayerType
+        {
+            public string Description { get; set; }
 
-            `public string Ref { get; set; }`
-        `}`
-`}`
+            public string Ref { get; set; }
+        }
+}`
