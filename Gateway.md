@@ -25,12 +25,12 @@ This class allow to create requests to **Nova Posta** API and implement **INovaP
 * CreateRequest - create request to Nova Poshta API. Receive serialized request and returns serialized API response.
 
 ## Events:
-* RequestSerialized - run added methods after request serialization. Implement **RequestSerialized** delegate.
+* RequestSerialized - runs added methods after request serialization. Implement **RequestSerialized** delegate.
 
 `public delegate void RequestSerialized(object request, ref string serialized);`
-* ResponseArrived - run added methods after successful request creation and response arriving. Implement **ResponseArrived** delegate;
+* ResponseArrived - runs added methods after successful request creation and response arriving. Implement **ResponseArrived** delegate;
 
 `public delegate void ResponseArrived(ref string data);`
-* ResponseDeserialized - run added methods after successfully response deserialization. Implement **ResponseDeserialized** delegate.
+* ResponseDeserialized - runs added methods after successfully response deserialization. Implement **ResponseDeserialized** delegate.
 
 `public delegate void ResponseDeserialized(object deserialized, ref string response);`
