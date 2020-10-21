@@ -1,12 +1,12 @@
 # **DefaultNovaPoshtaGateway**
 
-This class allow to create requests to **Nova Posta** API and implement **INovaPoshtaGateway** interface fields.
+This class allows to create requests to **Nova Posta** API and implements **INovaPoshtaGateway** interface fields.
 ## Properties:
 * ApiKey - store your own API key;
 * Url - API domain;
 * Version - supported API version;
-* SerializationHelper - determinate client serialization type. Current version 1.0.7 support only JSON serialization, which implemented via **JsonSerializationHelper** from _Baroque.NovaPoshta.Client.Serialization_ namespace.
-* HttpRequestHelper - HTTP request helper. Allow gateway class create HTTP requests. Default gateway use **HttpRequestHelper** from _Baroque.NovaPoshta.Client.Http_;
+* SerializationHelper - determinates client serialization type. Current version 1.0.7 support only JSON serialization, which implemented via **JsonSerializationHelper** from _Baroque.NovaPoshta.Client.Serialization_ namespace.
+* HttpRequestHelper - HTTP request helper. Allow gateway class creates HTTP requests. Default gateway use **HttpRequestHelper** from _Baroque.NovaPoshta.Client.Http_;
 
 ## Methods:
 * SetVersion - change supported API version;
