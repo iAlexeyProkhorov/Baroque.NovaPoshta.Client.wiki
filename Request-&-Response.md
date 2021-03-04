@@ -19,7 +19,7 @@ In our client we call it Envelope and create special interface **IRequestEnvelop
 ## Responses
 Like requests, responses in our client has envelope too. It represents via **IResponseEnvelope**<> interface, which implements **BaseResponseEnvelope**<> abstract class.
 
-On my opinion responses - it's a main Nova Poshta API problem, because it's absolut chaos. Looks like each method was wrote by different developers team, because almost each response are different and unique.
+On my opinion responses - it's a main Nova Poshta API problem, because it's absolut chaos. Looks like each method was wroten by different developers team, because almost each response are different and unique.
 
 **BaseResponseEnvelope**<> has only two properties:
 * **Success** - displays that your request was correct and you receive some data from API;
