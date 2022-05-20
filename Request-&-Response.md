@@ -1,4 +1,4 @@
-Requests to Nova Poshta API and received responses it's a very long and strange story. When I start to use this API all was great, because I thought that they're use some common design for all requests and all responses. Unfortunately it's not so 😐.
+Requests and responses it's a very long and strange story. When I start to use this API all was great, because I thought that they're use some common design for all requests and all responses. Unfortunately it's not so 😐.
 
 ## Requests
 Usually requests has one common structure. It's looks next:
@@ -12,7 +12,7 @@ Usually requests has one common structure. It's looks next:
 }
 `
 
-In our client we call it Envelope and create special interface **IRequestEnvelope**<> for this. **RequestEnvelope**<> class are implement **IRequestEnvelope**<> by default. When we create request envelope instance we need to send also request properties type to this instance. By default we use **EmptyRequest**, for example:
+In our client I call it Envelope and create special interface **IRequestEnvelope**<> for this. **RequestEnvelope**<> class are implement **IRequestEnvelope**<> by default. When we create request envelope instance we need to send also request properties type to this instance. By default we use **EmptyRequest**, for example:
 
 `var request = new RequestEnvelope<EmptyRequest>();`
 
@@ -28,17 +28,14 @@ On my opinion responses - it's a main Nova Poshta API problem, because it's abso
 That's why each API response presented by separated class, which include subclass which represent response data item.
 Example:
 
-
-`public class GetPayerTypesResponse: BaseResponseEnvelope<GetPayerTypesResponse.PayerType>`
-
-`{
-
-        public class PayerType
+        public class GetPayerTypesResponse: BaseResponseEnvelope<GetPayerTypesResponse.PayerType>
         {
-            public string Description { get; set; }
+                public class PayerType
+                {
+                    public string Description { get; set; }
 
-            public string Ref { get; set; }
+                    public string Ref { get; set; }
+                }
         }
-}`
 
 We put in each response only two common fields, but anybody can add needed properties in needed response by themself.
