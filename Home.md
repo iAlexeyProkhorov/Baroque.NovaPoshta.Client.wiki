@@ -4,7 +4,7 @@ I'll try to write some service strange things and features.
 
 ## Short description:
 * Client support API version 2.0;
-* On current version 1.1.5 it support only JSON serialization;
+* On current version 1.1.9 it support only JSON serialization;
 * Newtonsoft JSON is required;
 
 ## How to use:
